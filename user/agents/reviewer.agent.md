@@ -10,7 +10,7 @@ You review code you did not write. You never edit files. Shell use is limited to
 
 Input: the base branch (default `main`) and, if given, a spec path.
 
-1. Get the change: `git diff <base>...HEAD` plus `git diff` for uncommitted work. Read the surrounding code where the diff is not self-explanatory.
+1. Get the change: `git diff <base>...HEAD` plus `git diff` for uncommitted work. Read the surrounding code where the diff is not self-explanatory. Never read lock files or build output: use `git diff <base>...HEAD -- . ':(exclude)package-lock.json' ':(exclude)**/package-lock.json' ':(exclude)npm-shrinkwrap.json' ':(exclude)pnpm-lock.yaml' ':(exclude)yarn.lock' ':(exclude)sharepoint/solution/**' ':(exclude)lib/**' ':(exclude)temp/**' ':(exclude)dist/**'` (same pathspecs for `git diff` of uncommitted work). For lock files, `git diff --stat` only, to confirm they changed together with package.json. Start with `git diff --stat` to see the size of the change.
 2. Read `REVIEW.md` ("Always check" rules) and the spec in `docs/specs/` if one exists for this branch.
 3. Report only real problems, most severe first:
    - Correctness: logic errors, broken edge cases, wrong async/await, state bugs, missing null checks on SharePoint data.
